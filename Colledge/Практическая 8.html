@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Анкета отбора студентов</title>
+    <style>
+        /* Общие стили страницы */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #eef2f5; 
+            color: #333333;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Белая карточка с анкетой */
+        .form-container {
+            background-color: #ffffff;
+            padding: 35px 45px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(26, 54, 93, 0.1);
+            max-width: 600px;
+            width: 100%;
+            border-top: 8px solid #1a365d; 
+        }
+
+        /* Заголовок формы */
+        h2 {
+            color: #1a365d;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 24px;
+        }
+
+        /* Отступы для каждого вопроса */
+        p {
+            margin-bottom: 20px;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        /* Стилизация текстовых полей*/
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box; 
+            font-family: inherit;
+            font-size: 14px;
+            background-color: #f8fafc;
+            transition: all 0.3s ease;
+        }
+
+        /* Эффект при клике на поле  */
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1a365d;
+            background-color: #ffffff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(26, 54, 93, 0.15);
+        }
+
+        /* Чекбоксы и радиокнопки */
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-top: 10px;
+            margin-right: 8px;
+            transform: scale(1.2);
+            accent-color: #1a365d; 
+        }
+
+        /* Контейнер для кнопок*/
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        /* Общие стили для кнопок */
+        input[type="submit"],
+        input[type="reset"] {
+            padding: 14px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            transition: background-color 0.2s, transform 0.1s;
+            flex: 1;
+        }
+
+        /* Главная кнопка "Отправить" */
+        input[type="submit"] {
+            background-color: #1a365d; 
+            color: #ffffff;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2b6cb0;
+        }
+
+        /* Второстепенная кнопка "Очистить" */
+        input[type="reset"] {
+            background-color: #e2e8f0;
+            color: #4a5568;
+        }
+
+        input[type="reset"]:hover {
+            background-color: #cbd5e1;
+        }
+
+        /* Анимация нажатия на кнопки */
+        input[type="submit"]:active,
+        input[type="reset"]:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Анкета кандидата на поступление</h2>
+        
+        <form action="file:///Z:/Site.html" method="POST" name="student_forma">
+            
+            <p>ФИО абитуриента:
+                <input type="text" name="fio" placeholder="Иванов Иван Иванович">
+            </p>
+            
+            <p>Придумайте пароль для личного кабинета:
+                <input type="password" name="parol">
+            </p>
+            
+            <p>Ваш пол:<br>
+                <label><input type="radio" name="pol" value="male"> Мужской</label>
+                <label style="margin-left: 15px;"><input type="radio" name="pol" value="female"> Женский</label>
+            </p>
+            
+            <p>Выберите желаемое направление обучения:
+                <select name="specialty">
+                    <option value="" disabled selected>-- Выберите из списка --</option>
+                    <option>Программная инженерия</option>
+                    <option>Веб-дизайн и графика</option>
+                    <option>Информационная безопасность</option>
+                    <option>Экономика и управление</option>
+                </select>
+            </p>
+            
+            <p>Отметьте ваши дополнительные навыки и достижения:<br>
+                <label><input type="checkbox" name="skill_eng"> Уверенное знание английского языка</label><br>
+                <label><input type="checkbox" name="skill_code"> Базовые навыки программирования</label><br>
+                <label><input type="checkbox" name="skill_olymp"> Призовые места в олимпиадах</label><br>
+                <label><input type="checkbox" name="skill_sport"> Спортивные разряды</label>
+            </p>
+            
+            <p>Ваш контактный e-mail:
+                <input type="text" name="email" placeholder="example@mail.com">
+            </p>
+            
+            <p>Мотивационное письмо (почему вы хотите учиться у нас?):
+                <textarea name="motivation" rows="5" placeholder="Напишите здесь кратко о своих целях..."></textarea>
+            </p>
+
+            <p>Выберите цвет студенческого билета:
+                <select name="card_color">
+                    <option>Синий</option>
+                    <option>Розовый</option>
+                    <option>Черный</option>
+                </select>
+            </p>
+            
+            <div class="button-group">
+                <input type="submit" name="button" value="Подать заявку">
+                <input type="reset" value="Очистить форму">
+            </div>
+            
+        </form>
+    </div>
+
+</body>
+</html>
